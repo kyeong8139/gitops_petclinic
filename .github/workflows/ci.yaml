@@ -27,6 +27,7 @@ on:
 env:
   ECR_REGISTRY: 966391709212.dkr.ecr.us-west-2.amazonaws.com
   ECR_REPOSITORY: user11-k8s-cluster-repo
+  AWS-REGION: us-west-2
   IMAGE_TAG: ${{ github.sha }}
 
 # 빌드 작업 정의  
@@ -69,7 +70,7 @@ jobs:
       with:
         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: ${{ secrets.AWS_REGION }}
+        aws-region: ${{ env.AWS_REGION }}
     
     # Amazon ECR(Elastic Container Registry)에 로그인합니다.
     - name: Login to Amazon ECR
