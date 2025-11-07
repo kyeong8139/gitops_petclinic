@@ -27,7 +27,7 @@ on:
 env:
   ECR_REGISTRY: 966391709212.dkr.ecr.us-west-2.amazonaws.com
   ECR_REPOSITORY: user11-k8s-cluster-repo
-  AWS-REGION: us-west-2
+  AWS_REGION: us-west-2
   IMAGE_TAG: ${{ github.sha }}
 
 # 빌드 작업 정의  
